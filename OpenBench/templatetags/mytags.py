@@ -94,7 +94,6 @@ def shortStatBlock(test):
     return '\n'.join(statlines)
 
 def longStatBlock(test):
-
     assert test.test_mode != 'SPSA'
 
     threads     = int(OpenBench.utils.extract_option(test.dev_options, 'Threads'))
@@ -103,8 +102,8 @@ def longStatBlock(test):
     type_text   = 'SPRT' if test.test_mode == 'SPRT' else 'Conf'
 
     lower, elo, upper = OpenBench.stats.Elo(test.results())
-
     lines = [
+        'Test  | %s' % test.dev.name,
         'Elo   | %0.2f +- %0.2f (95%%)' % (elo, max(upper - elo, elo - lower)),
         '%-5s | %s Threads=%d Hash=%dMB' % (type_text, timecontrol, threads, hashmb),
     ]
@@ -148,6 +147,8 @@ def longStatBlockHTML(test):
     lower, elo, upper = OpenBench.stats.Elo(test.results())
 
     lines = [
+        _sb_row('Test', _sb('sb-dim', '%s' % (test.dev.name))),
+        
         _sb_row('Elo',
             _sb('sb-value', '%0.2f' % (elo))
           + _sb('sb-dim'  , ' +- ')

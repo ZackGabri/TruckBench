@@ -16,13 +16,13 @@ function copy_text(text) {
     }
 }
 
-function copy_text_from_element(element_id, keep_url) {
 
+function copy_text_from_element(element_id, keep_url, code_block) {
     // innerText, so the span markup used for colouring is not copied
     var text = document.getElementById(element_id).innerText;
+    if (code_block) text = '```\n' + text + '\n```';
 
-    if (keep_url)
-        text += "\n" + window.location.href;
+    if (keep_url) text += '\n' + window.location.href;
 
     copy_text(text);
 }
